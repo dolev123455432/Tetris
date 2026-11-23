@@ -1,0 +1,57 @@
+1. Game Class
+	1a. Datamembers:
+		- 2 Players
+		- Next Pieces (vector of Pieces)
+	1b. Methods:
+		- Start Game
+		- main game loop
+		- Move Down
+		- Player Lost
+2. Player Class
+	2a. Datamembers:
+		- Score
+		- Board
+		- Next Piece
+	2b. Methods:
+		- Update Score
+		- Get Next Piece
+		- Set Next Piece
+		- Move Down
+3. Board Class
+	3a. Datamembers:
+		- Pos right
+		- Pos down
+		- Width
+		- Height
+		- curPiece
+		- Grid (2D Array)
+	3b. Methods:
+		- Check Collision (left/right)
+		- Check Collision (down)
+		- Clear Lines
+		- Add Piece to Grid
+		- Set Current Piece
+		- Print Board
+		- check if Game Over
+4. Piece Class
+	4a. Datamembers:
+		- Shape
+		- Position
+		- Rotation State
+	4b. Methods:
+		- Rotate Left
+		- Rotate Right
+		- Move Left
+		- Move Right
+		- Move Down
+		- GetPositions (returns array[4] of positions occupied by the piece)
+		- Print Piece
+5. Point Class
+	5a. Datamembers:
+		- x
+		- y
+	5b. Methods:
+		- Get X
+		- Get Y
+		- Set X
+		- Set Y
