@@ -6,7 +6,7 @@
 class Game 
 {
 	Player players[PLAYER_COUNT];
-	std::vector<Piece> nextPieces;
+	std::vector<pieceType> nextPieces;
 
 public:
 	Game();

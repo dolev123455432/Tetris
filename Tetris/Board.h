@@ -9,11 +9,13 @@ class Board
 	Piece curPiece;
 	Piece grid[WIDTH][HEIGHT];
 public:
+	Board(Point startingPosition);
+
 	bool CheckCollisionSide();
 	bool CheckCollisionBottom();
 	void ClearLine(int line);
-	void AddPieceToGrid(Piece p);
-	void SetCurrentPiece(Piece p);
+	void AddPieceToGrid(pieceType pt);
+	void SetCurrentPiece(pieceType pt);
 	void PrintBoard();
 	bool CheckGameOver();
 };

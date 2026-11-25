@@ -8,6 +8,7 @@ class Player
 	Piece nextPiece;
 
 public:
+	Player(Point startingPosition);
 
 	void AddScore(int points);
 	void SetNextPiece(Piece piece);
