@@ -19,12 +19,12 @@
 []		- Move Down
 []3. Board Class
 []	3a. Datamembers:
-[]		- Pos right
-[]		- Pos down
-[]		- Width
-[]		- Height
-[]		- curPiece
-[]		- Grid (2D Array)
+[v]		- Pos right
+[v]		- Pos down
+[v]		- Width
+[v]		- Height
+[v]		- curPiece
+[v]		- Grid (2D Array)
 []	3b. Methods:
 []		- Check Collision (left/right)
 []		- Check Collision (down)
@@ -35,10 +35,9 @@
 []		- check if Game Over
 []4. Piece Class
 []	4a. Datamembers:
-[]		- Shape
-[]		- Position
-[]		- Rotation State
-[]		- Kill Alef Alef
+[v]		- Shape
+[v]		- Position
+[v]		- Rotation State
 []	4b. Methods:
 []		- Rotate Left
 []		- Rotate Right
@@ -49,8 +48,8 @@
 []		- Print Piece
 []5. Point Class
 []	5a. Datamembers:
-[]		- x
-[]		- y
+[v]		- x
+[v]		- y
 []	5b. Methods:
 []		- Get X
 []		- Get Y
