@@ -1,17 +1,17 @@
 []1. Game Class
-[]	1a. Datamembers:
-[]		- 2 Players
-[]		- Next Pieces (vector of Pieces)
+[x]	1a. Datamembers:
+[x]		- 2 Players
+[x]		- Next Pieces (vector of Pieces)
 []	1b. Methods:
 []		- Start Game
 []		- main game loop
 []		- Move Down
 []		- Player Lost
 []2. Player Class
-[]	2a. Datamembers:
-[]		- Score
-[]		- Board
-[]		- Next Piece
+[x]	2a. Datamembers:
+[x]		- Score
+[x]		- Board
+[x]		- Next Piece
 []	2b. Methods:
 []		- Update Score
 []		- Get Next Piece
