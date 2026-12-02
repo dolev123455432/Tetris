@@ -1,4 +1,7 @@
 #pragma once
+#include <iostream>
+#include <stdio.h>
+
 class Point
 {
 	int x;
@@ -6,6 +9,7 @@ class Point
 public:
 	Point() : x(0), y(0) {}
 	Point(int x, int y) : x(x), y(y) {}
+	Point(const Point& p) : x(p.x), y(p.y) {}
 	int getX();
 	int getY();
 	void setX(int x);
