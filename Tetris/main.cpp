@@ -1,42 +1,22 @@
-#include <iostream>
-#include "Piece.h"
+#include "Board.h"
 
 int main()
 {
-	const pieceType types[] = { I, J, L, O, S, T, Z };
-	const char* names[] = { "I", "J", "L", "O", "S", "T", "Z" };
-	const int numberOfTypes = sizeof(types) / sizeof(types[0]);
+	Board board(Point(0, 0));
+	const Piece pieces[] = {
+		Piece(I, Point(2, 2)),
+		Piece(J, Point(7, 2)),
+		Piece(L, Point(2, 6)),
+		Piece(O, Point(7, 6)),
+		Piece(Z, Point(2, 10)),
+		Piece(T, Point(7, 10)),
+		Piece(Z, Point(14, 2))
+	};
 
-	for (int typeIndex = 0; typeIndex < numberOfTypes; ++typeIndex)
+	for (const Piece& piece : pieces)
 	{
-		Piece piece(types[typeIndex], Point(0, 0));
-		Point* positions = piece.GetPositions();
-		bool hasFourDistinctSquares = true;
-
-		for (int i = 0; i < P_SIZE; ++i)
-		{
-			for (int j = i + 1; j < P_SIZE; ++j)
-			{
-				if (positions[i].getX() == positions[j].getX() &&
-					positions[i].getY() == positions[j].getY())
-				{
-					hasFourDistinctSquares = false;
-				}
-			}
-		}
-
-		std::cout << names[typeIndex] << "-piece:\n";
-		piece.PrintShape();
-
-		if (!hasFourDistinctSquares)
-		{
-			std::cerr << names[typeIndex] << "-piece test failed: duplicate square positions.\n";
-			return 1;
-		}
-
-		std::cout << names[typeIndex] << "-piece test passed.\n\n";
+		board.DrawPiece(piece, '#');
 	}
 
-	std::cout << "All piece tests passed.\n";
 	return 0;
 }

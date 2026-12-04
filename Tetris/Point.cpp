@@ -1,12 +1,13 @@
 #include <iostream>
+#include <Windows.h>
 #include "Point.h"
 
-int Point::getX()
+int Point::getX() const
 {
 	return x;
 }
 
-int  Point::getY()
+int  Point::getY() const
 {
 	return y;
 }
@@ -20,4 +21,6 @@ void Point::setY(int y)
 {
 	this->y = y;
 }
+
+
 

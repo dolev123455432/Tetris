@@ -9,8 +9,9 @@ class Board
 	Piece curPiece;
 	Piece grid[WIDTH][HEIGHT];
 public:
-	Board(Point startingPosition);
+	Board(Point startingPosition) : startingPosition(startingPosition) {}
 
+	void DrawPiece(const Piece& piece);
 	bool CheckCollisionSide();
 	bool CheckCollisionBottom();
 	void ClearLine(int line);
@@ -18,4 +19,5 @@ public:
 	void SetCurrentPiece(pieceType pt);
 	void PrintBoard();
 	bool CheckGameOver();
+	void DrawPiece(const Piece& piece, char overrideChar) const;
 };

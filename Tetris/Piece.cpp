@@ -1,120 +1,93 @@
 #include <iostream>
-#include "Piece.h"
+#include "Piece.h"  
 
 void Piece::createI()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX() + 2, origin.getY());
-	position[3] = Point(origin.getX() + 3, origin.getY());
+	blocks[0] = Point(-1, 0);
+	blocks[1] = Point(0, 0);
+	blocks[2] = Point(1, 0);
+	blocks[3] = Point(2, 0);
 }
 
 void Piece::createJ()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX() + 1, origin.getY() - 1);
-	position[3] = Point(origin.getX() + 1, origin.getY() - 2);
+	blocks[0] = Point(0, -1);
+	blocks[1] = Point(0, 0);
+	blocks[2] = Point(0, 1);
+	blocks[3] = Point(-1, 1);
 }
 
 void Piece::createL()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX(), origin.getY() + 1);
-	position[2] = Point(origin.getX(), origin.getY() + 2);
-	position[3] = Point(origin.getX() + 1, origin.getY() + 2);
+	blocks[0] = Point(0, -1);
+	blocks[1] = Point(0, 0);
+	blocks[2] = Point(0, 1);
+	blocks[3] = Point(1, 1);
 }
 
 void Piece::createO()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX(), origin.getY() + 1);
-	position[3] = Point(origin.getX() + 1, origin.getY() + 1);
+	blocks[0] = Point(0, 0);
+	blocks[1] = Point(1, 0);
+	blocks[2] = Point(0, 1);
+	blocks[3] = Point(1, 1);
 }
 
 void Piece::createS()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX() + 1, origin.getY() - 1);
-	position[3] = Point(origin.getX() + 2, origin.getY() - 1);
+	blocks[0] = Point(0, 0);
+	blocks[1] = Point(0, -1);
+	blocks[2] = Point(-1, 0);
+	blocks[3] = Point(1, -1);
 }
 
 void Piece::createT()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX() + 1, origin.getY() + 1);
-	position[3] = Point(origin.getX() + 2, origin.getY());
+	blocks[0] = Point(0, 0);
+	blocks[1] = Point(1, 0);
+	blocks[2] = Point(-1, 0);
+	blocks[3] = Point(0, 1);
 }
 
 void Piece::createZ()
 {
-	Point origin = position[0];
-	position[1] = Point(origin.getX() + 1, origin.getY());
-	position[2] = Point(origin.getX() + 1, origin.getY() + 1);
-	position[3] = Point(origin.getX() + 2, origin.getY() + 1);
+	blocks[0] = Point(0, 0);
+	blocks[1] = Point(1, 0);
+	blocks[2] = Point(0, -1);
+	blocks[3] = Point(-1, -1);
 }
 
-Point* Piece::GetPositions()
+void Piece::GetBoardCoordinates(Point outCoords[4]) const 
 {
-	return position;
-}
-
-void Piece::PrintShape()
-{
-	int minX = position[0].getX();
-	int maxX = position[0].getX();
-	int minY = position[0].getY();
-	int maxY = position[0].getY();
-
-	for (int i = 1; i < P_SIZE; ++i)
-	{
-		if (position[i].getX() < minX) minX = position[i].getX();
-		if (position[i].getX() > maxX) maxX = position[i].getX();
-		if (position[i].getY() < minY) minY = position[i].getY();
-		if (position[i].getY() > maxY) maxY = position[i].getY();
-	}
-
-	for (int y = minY; y <= maxY; ++y)
-	{
-		for (int x = minX; x <= maxX; ++x)
-		{
-			bool occupied = false;
-			for (int i = 0; i < P_SIZE; ++i)
-			{
-				if (position[i].getX() == x && position[i].getY() == y)
-				{
-					occupied = true;
-					break;
-				}
-			}
-
-			std::cout << (occupied ? "[]" : "  ");
-		}
-		std::cout << '\n';
+	for (int i = 0; i < P_SIZE; ++i) {
+		int boardX = position.getX() + blocks[i].getX();
+		int boardY = position.getY() + blocks[i].getY();
+		outCoords[i] = Point(boardX, boardY);
 	}
 }
 
-void Piece::MoveLeft()
+void Piece::MoveLeft() 
 {
-	if (position[0].getX() > GetLeftBorder())
-	{
-		for (int i = 0; i < P_SIZE; ++i)
-		{
-			position[i] = Point(position[i].getX() - 1, position[i].getY());
-		}
-	}
+	position.setX(position.getX() - 1);
 }
 
-void Piece::MoveRight()
+void Piece::MoveRight() 
 {
-	if (position[P_SIZE - 1].getX() < GetRightBorder())
-	{
-		for (int i = 0; i < P_SIZE; ++i)
-		{
-			position[i] = Point(position[i].getX() + 1, position[i].getY());
-		}
+	position.setX(position.getX() + 1);
+}
+
+void Piece::MoveDown(int jumpAmount) 
+{
+	position.setY(position.getY() + jumpAmount);
+}
+
+void Piece::RotateClockwise()
+{
+	if (type == O) return; // O piece does not rotate
+	for (int i = 0; i < P_SIZE; ++i) {
+		int x = blocks[i].getX();
+		int y = blocks[i].getY();
+		blocks[i].setX(-y);
+		blocks[i].setY(x);
 	}
 }

@@ -12,10 +12,15 @@ enum pieceType
 	T = 'T',
 	Z = 'Z'
 };
+
+// Class representing a Tetris piece
+// position is the pivot point of each piece, 
+// and blocks[] is an array of 4 points representing the blocks of the piece relative to the pivot point
 class Piece
 {
 	pieceType type;
-	Point position [P_SIZE];
+	Point position;
+	Point blocks[P_SIZE];
 public:
 	Piece() : Piece(I, Point(0, 0)) {}
 	Piece(pieceType t, Point pos) : type(t), position{ pos } {
@@ -44,13 +49,13 @@ public:
 			break;
 		}
 	}
+	Point GetPosition() const { return position; }
+	void GetBoardCoordinates(Point outCoords[P_SIZE]) const;
 	void RotateAntiClockwise();
 	void RotateClockwise();
 	void MoveLeft();
 	void MoveRight();
-	void MoveDown();
-	Point* GetPositions();
-	void PrintShape();
+	void MoveDown(int jumpAmount);
 private:
 	void createI();
 	void createJ();
