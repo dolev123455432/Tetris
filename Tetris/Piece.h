@@ -50,6 +50,7 @@ public:
 		}
 	}
 	Point GetPosition() const { return position; }
+	//Returns the actual coordinates (not relative to pivot point)
 	void GetBoardCoordinates(Point outCoords[P_SIZE]) const;
 	void RotateCounterClockwise();
 	void RotateClockwise();
@@ -57,7 +58,8 @@ public:
 	void MoveRight();
 	void MoveDown(int jumpAmount);
 	// Returns a copy of the blocks of the piece after rotation without modifying the original piece
-	void getRotatedBlocksCopy(const Piece& p, bool clockwise, Point outBlocks[4]) const;
+	void GetRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const;
+	const Point* GetBlocks() const { return blocks; }
 private:
 	void createI();
 	void createJ();

@@ -103,7 +103,9 @@ void Piece::RotateCounterClockwise()
 	}
 }
 
-void Piece::getRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const
+// Returns a copy of the blocks of the piece after rotation without modifying the original piece
+// Purpose: Implementing (Try rotation ? Rotate : Don't rotate) logic
+void Piece::GetRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const
 {
 	// 1. p is passed by value (already a copy), so spin it directly
 	if (clockwise) {
@@ -114,7 +116,7 @@ void Piece::getRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) co
 	}
 
 	// 2. Copy p's rotated blocks into the caller's C-style array
-	const Point* rotatedPtr = p.getBlocks();
+	const Point* rotatedPtr = p.GetBlocks();
 	for (int i = 0; i < 4; ++i) {
 		outBlocks[i] = rotatedPtr[i];
 	}
