@@ -1,71 +1,44 @@
 #pragma once
 #include "Point.h"
-#define P_SIZE 4
+#include <array>
 
-enum pieceType
-{
-	I = 'I',
-	J = 'J',
-	L = 'L',
-	O = 'O',
-	S = 'S',
-	T = 'T',
-	Z = 'Z'
+constexpr int PIECE_BLOCK_COUNT = 4;
+
+enum class PieceType {
+	I = 0,
+	J,
+	L,
+	O,
+	S,
+	T,
+	Z
 };
 
-// Class representing a Tetris piece
-// position is the pivot point of each piece, 
-// and blocks[] is an array of 4 points representing the blocks of the piece relative to the pivot point
-class Piece
-{
-	pieceType type;
+class Piece {
+	PieceType type;
 	Point position;
-	Point blocks[P_SIZE];
+	std::array<Point, PIECE_BLOCK_COUNT> blocks;
+
+	void initBlocksForType(PieceType t);
+
 public:
-	Piece() : Piece(I, Point(0, 0)) {}
-	Piece(pieceType t, Point pos) : type(t), position{ pos } {
-		switch (t)
-		{
-		case I:
-			createI();
-			break;
-		case J:
-			createJ();
-			break;
-		case L:
-			createL();
-			break;
-		case O:
-			createO();
-			break;
-		case S:
-			createS();
-			break;
-		case T:
-			createT();
-			break;
-		case Z:
-			createZ();
-			break;
-		}
-	}
-	Point GetPosition() const { return position; }
-	//Returns the actual coordinates (not relative to pivot point)
-	void GetBoardCoordinates(Point outCoords[P_SIZE]) const;
-	void RotateCounterClockwise();
-	void RotateClockwise();
-	void MoveLeft();
-	void MoveRight();
-	void MoveDown(int jumpAmount);
-	// Returns a copy of the blocks of the piece after rotation without modifying the original piece
-	void GetRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const;
-	const Point* GetBlocks() const { return blocks; }
-private:
-	void createI();
-	void createJ();
-	void createL();
-	void createO();
-	void createS();
-	void createT();
-	void createZ();
+	Piece() : Piece(PieceType::I, Point(0, 0)) {}
+	Piece(PieceType t, Point pos);
+
+	PieceType getType() const { return type; }
+	Point getPosition() const { return position; }
+	void setPosition(Point pos) { position = pos; }
+
+	const std::array<Point, PIECE_BLOCK_COUNT>& getBlocks() const { return blocks; }
+	std::array<Point, PIECE_BLOCK_COUNT> getBoardCoordinates() const;
+
+	// Returns minimum relative Y so callers can spawn pieces flush with row 0.
+	int getMinRelativeY() const;
+
+	void moveBy(int dx, int dy);
+	void rotateClockwise();
+	void rotateCounterClockwise();
+	Piece rotatedCopy(bool clockwise) const;
+
+	static unsigned short getColorForType(PieceType t);
 };

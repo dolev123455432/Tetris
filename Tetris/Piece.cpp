@@ -1,123 +1,103 @@
-#include <iostream>
-#include "Piece.h"  
+#include "Piece.h"
+#include "Console.h"
+#include <algorithm>
 
-void Piece::createI()
-{
-	blocks[0] = Point(-1, 0);
-	blocks[1] = Point(0, 0);
-	blocks[2] = Point(1, 0);
-	blocks[3] = Point(2, 0);
+Piece::Piece(PieceType t, Point pos) : type(t), position(pos) {
+	initBlocksForType(t);
 }
 
-void Piece::createJ()
-{
-	blocks[0] = Point(0, -1);
-	blocks[1] = Point(0, 0);
-	blocks[2] = Point(0, 1);
-	blocks[3] = Point(-1, 1);
-}
-
-void Piece::createL()
-{
-	blocks[0] = Point(0, -1);
-	blocks[1] = Point(0, 0);
-	blocks[2] = Point(0, 1);
-	blocks[3] = Point(1, 1);
-}
-
-void Piece::createO()
-{
-	blocks[0] = Point(0, 0);
-	blocks[1] = Point(1, 0);
-	blocks[2] = Point(0, 1);
-	blocks[3] = Point(1, 1);
-}
-
-void Piece::createS()
-{
-	blocks[0] = Point(0, 0);
-	blocks[1] = Point(0, -1);
-	blocks[2] = Point(-1, 0);
-	blocks[3] = Point(1, -1);
-}
-
-void Piece::createT()
-{
-	blocks[0] = Point(0, 0);
-	blocks[1] = Point(1, 0);
-	blocks[2] = Point(-1, 0);
-	blocks[3] = Point(0, 1);
-}
-
-void Piece::createZ()
-{
-	blocks[0] = Point(0, 0);
-	blocks[1] = Point(1, 0);
-	blocks[2] = Point(0, -1);
-	blocks[3] = Point(-1, -1);
-}
-
-void Piece::GetBoardCoordinates(Point outCoords[4]) const 
-{
-	for (int i = 0; i < P_SIZE; ++i) {
-		int boardX = position.getX() + blocks[i].getX();
-		int boardY = position.getY() + blocks[i].getY();
-		outCoords[i] = Point(boardX, boardY);
+void Piece::initBlocksForType(PieceType t) {
+	switch (t) {
+	case PieceType::I:
+		blocks = { Point(-1, 0), Point(0, 0), Point(1, 0), Point(2, 0) };
+		break;
+	case PieceType::J:
+		blocks = { Point(0, -1), Point(0, 0), Point(0, 1), Point(-1, 1) };
+		break;
+	case PieceType::L:
+		blocks = { Point(0, -1), Point(0, 0), Point(0, 1), Point(1, 1) };
+		break;
+	case PieceType::O:
+		blocks = { Point(0, 0), Point(1, 0), Point(0, 1), Point(1, 1) };
+		break;
+	case PieceType::S:
+		blocks = { Point(0, 0), Point(0, -1), Point(-1, 0), Point(1, -1) };
+		break;
+	case PieceType::T:
+		blocks = { Point(0, 0), Point(1, 0), Point(-1, 0), Point(0, 1) };
+		break;
+	case PieceType::Z:
+		blocks = { Point(0, 0), Point(1, 0), Point(0, -1), Point(-1, -1) };
+		break;
 	}
 }
 
-void Piece::MoveLeft() 
-{
-	position.setX(position.getX() - 1);
+std::array<Point, PIECE_BLOCK_COUNT> Piece::getBoardCoordinates() const {
+	std::array<Point, PIECE_BLOCK_COUNT> coords;
+	for (int i = 0; i < PIECE_BLOCK_COUNT; ++i) {
+		coords[i] = Point(position.getX() + blocks[i].getX(),
+		                  position.getY() + blocks[i].getY());
+	}
+	return coords;
 }
 
-void Piece::MoveRight() 
-{
-	position.setX(position.getX() + 1);
+int Piece::getMinRelativeY() const {
+	int minY = blocks[0].getY();
+	for (int i = 1; i < PIECE_BLOCK_COUNT; ++i) {
+		minY = (std::min)(minY, blocks[i].getY());
+	}
+	return minY;
 }
 
-void Piece::MoveDown(int jumpAmount) 
-{
-	position.setY(position.getY() + jumpAmount);
+void Piece::moveBy(int dx, int dy) {
+	position.setX(position.getX() + dx);
+	position.setY(position.getY() + dy);
 }
 
-void Piece::RotateClockwise()
-{
-	if (type == O) return; // O piece does not rotate
-	for (int i = 0; i < P_SIZE; ++i) {
-		int x = blocks[i].getX();
-		int y = blocks[i].getY();
-		blocks[i].setX(-y);
-		blocks[i].setY(x);
+void Piece::rotateClockwise() {
+	if (type == PieceType::O) {
+		return;
+	}
+	for (Point& b : blocks) {
+		int x = b.getX();
+		int y = b.getY();
+		b.setX(-y);
+		b.setY(x);
 	}
 }
 
-void Piece::RotateCounterClockwise()
-{
-	if (type == O) return; // O piece does not rotate
-	for (int i = 0; i < P_SIZE; ++i) {
-		int x = blocks[i].getX();
-		int y = blocks[i].getY();
-		blocks[i].setX(y);
-		blocks[i].setY(-x);
+void Piece::rotateCounterClockwise() {
+	if (type == PieceType::O) {
+		return;
+	}
+	for (Point& b : blocks) {
+		int x = b.getX();
+		int y = b.getY();
+		b.setX(y);
+		b.setY(-x);
 	}
 }
 
-// Returns a copy of the blocks of the piece after rotation without modifying the original piece
-// Purpose: Implementing (Try rotation ? Rotate : Don't rotate) logic
-void Piece::GetRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const
-{
-	// 1. p is passed by value (already a copy), so spin it directly
+Piece Piece::rotatedCopy(bool clockwise) const {
+	Piece copy(*this);
 	if (clockwise) {
-		p.RotateClockwise();
+		copy.rotateClockwise();
 	}
 	else {
-		p.RotateCounterClockwise();
+		copy.rotateCounterClockwise();
 	}
+	return copy;
+}
 
-	// 2. Copy p's rotated blocks into the caller's C-style array
-	const Point* rotatedPtr = p.GetBlocks();
-	for (int i = 0; i < 4; ++i) {
-		outBlocks[i] = rotatedPtr[i];
+unsigned short Piece::getColorForType(PieceType t) {
+	switch (t) {
+	case PieceType::I: return ConsoleConstants::COLOR_I;
+	case PieceType::O: return ConsoleConstants::COLOR_O;
+	case PieceType::T: return ConsoleConstants::COLOR_T;
+	case PieceType::S: return ConsoleConstants::COLOR_S;
+	case PieceType::Z: return ConsoleConstants::COLOR_Z;
+	case PieceType::J: return ConsoleConstants::COLOR_J;
+	case PieceType::L: return ConsoleConstants::COLOR_L;
+	default:           return ConsoleConstants::COLOR_DEFAULT;
 	}
 }
