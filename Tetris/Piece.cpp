@@ -91,3 +91,31 @@ void Piece::RotateClockwise()
 		blocks[i].setY(x);
 	}
 }
+
+void Piece::RotateCounterClockwise()
+{
+	if (type == O) return; // O piece does not rotate
+	for (int i = 0; i < P_SIZE; ++i) {
+		int x = blocks[i].getX();
+		int y = blocks[i].getY();
+		blocks[i].setX(y);
+		blocks[i].setY(-x);
+	}
+}
+
+void Piece::getRotatedBlocksCopy(Piece p, bool clockwise, Point outBlocks[4]) const
+{
+	// 1. p is passed by value (already a copy), so spin it directly
+	if (clockwise) {
+		p.RotateClockwise();
+	}
+	else {
+		p.RotateCounterClockwise();
+	}
+
+	// 2. Copy p's rotated blocks into the caller's C-style array
+	const Point* rotatedPtr = p.getBlocks();
+	for (int i = 0; i < 4; ++i) {
+		outBlocks[i] = rotatedPtr[i];
+	}
+}

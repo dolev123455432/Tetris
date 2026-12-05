@@ -51,11 +51,13 @@ public:
 	}
 	Point GetPosition() const { return position; }
 	void GetBoardCoordinates(Point outCoords[P_SIZE]) const;
-	void RotateAntiClockwise();
+	void RotateCounterClockwise();
 	void RotateClockwise();
 	void MoveLeft();
 	void MoveRight();
 	void MoveDown(int jumpAmount);
+	// Returns a copy of the blocks of the piece after rotation without modifying the original piece
+	void getRotatedBlocksCopy(const Piece& p, bool clockwise, Point outBlocks[4]) const;
 private:
 	void createI();
 	void createJ();
